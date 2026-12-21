@@ -1,0 +1,147 @@
+{
+  "dictations": {
+    "A1": [
+      ["My name is Anna and I live in London.", "Je m'appelle Anna et j'habite à Londres."],
+      ["We have two cats and a dog.", "Nous avons deux chats et un chien."],
+      ["The shop opens at nine o'clock.", "Le magasin ouvre à neuf heures."],
+      ["Can I have a glass of water, please?", "Puis-je avoir un verre d'eau, s'il vous plaît ?"],
+      ["She doesn't like cold weather.", "Elle n'aime pas le temps froid."],
+      ["Where is the nearest bus stop?", "Où est l'arrêt de bus le plus proche ?"],
+      ["My brother is taller than my father.", "Mon frère est plus grand que mon père."],
+      ["I usually go to bed at eleven.", "Je me couche généralement à onze heures."]
+    ],
+    "A2": [
+      ["I went to the cinema with my friends last night.", "Je suis allé au cinéma avec mes amis hier soir."],
+      ["We're going to visit our grandparents next weekend.", "Nous allons rendre visite à nos grands-parents le week-end prochain."],
+      ["The weather was terrible, so we stayed at home.", "Il faisait un temps affreux, alors nous sommes restés à la maison."],
+      ["Could you tell me how to get to the station?", "Pourriez-vous m'indiquer comment aller à la gare ?"],
+      ["He bought a new jacket because the old one was too small.", "Il a acheté une nouvelle veste parce que l'ancienne était trop petite."],
+      ["I was cooking dinner when the phone rang.", "Je préparais le dîner quand le téléphone a sonné."],
+      ["There aren't any eggs left in the fridge.", "Il ne reste plus d'œufs dans le frigo."],
+      ["She has never been to the United States.", "Elle n'est jamais allée aux États-Unis."]
+    ],
+    "B1": [
+      ["I've been learning English for about three years now.", "J'apprends l'anglais depuis environ trois ans maintenant."],
+      ["If I had more free time, I would travel around the world.", "Si j'avais plus de temps libre, je voyagerais autour du monde."],
+      ["The meeting has been postponed until next Thursday.", "La réunion a été reportée à jeudi prochain."],
+      ["By the time we arrived, the concert had already started.", "Le temps que nous arrivions, le concert avait déjà commencé."],
+      ["You don't have to bring anything, but you can if you like.", "Tu n'es pas obligé d'apporter quoi que ce soit, mais tu peux si tu veux."],
+      ["I'm looking forward to seeing you again soon.", "J'ai hâte de te revoir bientôt."],
+      ["The museum was built in the nineteenth century.", "Le musée a été construit au dix-neuvième siècle."],
+      ["She told me she would call back later.", "Elle m'a dit qu'elle rappellerait plus tard."]
+    ],
+    "B2": [
+      ["Had we known about the strike, we would have taken the car.", "Si nous avions su pour la grève, nous aurions pris la voiture."],
+      ["The company is expected to announce significant job cuts.", "L'entreprise devrait annoncer d'importantes suppressions d'emplois."],
+      ["Despite the heavy rain, thousands of people turned up for the festival.", "Malgré la forte pluie, des milliers de personnes sont venues au festival."],
+      ["I'd rather you didn't mention it to anyone just yet.", "Je préférerais que tu n'en parles à personne pour l'instant."],
+      ["The report highlights the need for more affordable housing.", "Le rapport souligne le besoin de logements plus abordables."],
+      ["It's worth booking in advance, as tickets sell out quickly.", "Ça vaut la peine de réserver à l'avance, car les billets partent vite."]
+    ],
+    "C1": [
+      ["Not only did the plan fail, but it also cost the council a fortune.", "Non seulement le plan a échoué, mais il a aussi coûté une fortune à la municipalité."],
+      ["The findings are broadly consistent with earlier research on the subject.", "Les résultats concordent globalement avec les recherches antérieures sur le sujet."],
+      ["Whether or not the policy succeeds will depend largely on public support.", "Le succès ou l'échec de cette politique dépendra largement du soutien du public."],
+      ["She's been instrumental in getting the project off the ground.", "Elle a joué un rôle déterminant dans le lancement du projet."],
+      ["Little did they know that the decision would come back to haunt them.", "Ils étaient loin de se douter que cette décision les hanterait."]
+    ],
+    "C2": [
+      ["The minister's remarks were widely seen as a thinly veiled attack on his rival.", "Les propos du ministre ont été largement perçus comme une attaque à peine voilée contre son rival."],
+      ["Notwithstanding the setbacks, the expedition reached its destination ahead of schedule.", "Malgré les revers, l'expédition a atteint sa destination avant la date prévue."],
+      ["Were it not for her perseverance, the charity would have folded years ago.", "Sans sa persévérance, l'association aurait fermé il y a des années."],
+      ["His argument, however eloquently put, rests on a rather shaky premise.", "Son argument, aussi éloquent soit-il, repose sur une prémisse assez fragile."]
+    ]
+  },
+  "pronunciation": [
+    {"en": "I think three thousand people were there.", "fr": "Je pense que trois mille personnes étaient là.", "focus": "Le son « th » (/θ/) : langue entre les dents.", "level": "A2"},
+    {"en": "This is the weather they like.", "fr": "C'est le temps qu'ils aiment.", "focus": "Le « th » sonore (/ð/) de this, the, they.", "level": "A2"},
+    {"en": "Harry has a huge house on the hill.", "fr": "Harry a une immense maison sur la colline.", "focus": "Le « h » aspiré : expirez de l'air.", "level": "A2"},
+    {"en": "Please sit in this seat.", "fr": "Assieds-toi sur ce siège, s'il te plaît.", "focus": "/ɪ/ court (sit) contre /iː/ long (seat).", "level": "A2"},
+    {"en": "I walked, talked and laughed all evening.", "fr": "J'ai marché, parlé et ri toute la soirée.", "focus": "Terminaisons -ed prononcées /t/ (walked, talked, laughed).", "level": "B1"},
+    {"en": "We wanted to visit the museum, but it ended early.", "fr": "Nous voulions visiter le musée mais il a fermé tôt.", "focus": "-ed prononcé /ɪd/ après t et d (wanted, ended).", "level": "B1"},
+    {"en": "Would you like a warm bowl of soup?", "fr": "Voudrais-tu un bol de soupe chaude ?", "focus": "Le « w » (lèvres arrondies) et le « l » final.", "level": "A2"},
+    {"en": "The photographer took a photograph of the photo.", "fr": "Le photographe a pris une photo de la photo.", "focus": "Déplacement de l'accent tonique : PHOtograph, phoTOgrapher.", "level": "B1"},
+    {"en": "She sells sea shells on the sea shore.", "fr": "Elle vend des coquillages au bord de la mer.", "focus": "Distinguer /s/ et /ʃ/ (s / sh).", "level": "B1"},
+    {"en": "I can't believe it's already eight thirty.", "fr": "Je n'arrive pas à croire qu'il soit déjà huit heures et demie.", "focus": "Diphtongue /eɪ/ (eight) et 'th'.", "level": "A2"},
+    {"en": "Comfortable vegetables are an interesting idea.", "fr": "Des légumes confortables, c'est une idée intéressante.", "focus": "Syllabes avalées : COMF-ta-ble, VEG-ta-bles, IN-tres-ting.", "level": "B1"},
+    {"en": "The world's worst word is work.", "fr": "Le pire mot du monde est « travail ».", "focus": "Voyelle /ɜː/ (world, worst, word, work).", "level": "B2"},
+    {"en": "Although it was thorough, the thought was rough.", "fr": "Bien qu'approfondie, la réflexion était brute.", "focus": "Les mille façons de prononcer « ough ».", "level": "B2"},
+    {"en": "I'd rather walk than ride the bike in the rain.", "fr": "Je préfère marcher que faire du vélo sous la pluie.", "focus": "Le « r » anglais (sans rouler) et 'th'.", "level": "B1"},
+    {"en": "Whether the weather is fine or whether the weather is not, we'll weather the weather.", "fr": "Qu'il fasse beau ou non, nous affronterons le temps.", "focus": "Enchaîner 'w' et 'th' avec fluidité.", "level": "C1"},
+    {"en": "Statistically, the specific scientific statistics seem suspicious.", "fr": "Statistiquement, ces statistiques scientifiques précises semblent suspectes.", "focus": "Groupes de consonnes « st », « sp », « sc ».", "level": "C1"}
+  ],
+  "dialogues": [
+    {
+      "id": "d_a2_cafe", "level": "A2", "title": "At the Café",
+      "context_fr": "Une cliente commande dans un café.",
+      "speakers": [{"name": "Waiter", "gender": "male"}, {"name": "Emily", "gender": "female"}],
+      "lines": [
+        {"speaker": "Waiter", "text": "Good morning! What can I get you?"},
+        {"speaker": "Emily", "text": "Hi! Can I have a large cappuccino, please?"},
+        {"speaker": "Waiter", "text": "Sure. Would you like anything to eat?"},
+        {"speaker": "Emily", "text": "Yes, a blueberry muffin. Actually, no, I'll take a croissant instead."},
+        {"speaker": "Waiter", "text": "No problem. Is that to have here or to take away?"},
+        {"speaker": "Emily", "text": "To take away, please. I'm in a hurry."},
+        {"speaker": "Waiter", "text": "That's six pounds twenty, please."},
+        {"speaker": "Emily", "text": "Here you are. Can I pay by card?"},
+        {"speaker": "Waiter", "text": "Of course. Have a nice day!"}
+      ],
+      "glossary": [{"word": "What can I get you?", "meaning_fr": "Qu'est-ce que je vous sers ?", "note": ""}, {"word": "instead", "meaning_fr": "à la place", "note": ""}, {"word": "to take away", "meaning_fr": "à emporter", "note": "to go (US)"}, {"word": "in a hurry", "meaning_fr": "pressé(e)", "note": ""}],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "What drink does Emily order?", "options": ["A small cappuccino", "A large cappuccino", "A tea", "A hot chocolate"], "answer": "A large cappuccino", "explanation_fr": "« Can I have a large cappuccino, please? »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What does she finally choose to eat?", "options": ["A blueberry muffin", "A croissant", "Nothing", "A sandwich"], "answer": "A croissant", "explanation_fr": "Elle change d'avis : « I'll take a croissant instead. »"},
+        {"type": "true_false", "skill": "comprehension", "question": "Emily stays in the café to eat.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« To take away, please. I'm in a hurry. »"},
+        {"type": "mcq", "skill": "comprehension", "question": "How much does she pay?", "options": ["£6.20", "£2.60", "£6.02", "£16.20"], "answer": "£6.20", "explanation_fr": "« That's six pounds twenty »"}
+      ]
+    },
+    {
+      "id": "d_b1_flat", "level": "B1", "title": "Looking for a Flat",
+      "context_fr": "Un jeune homme appelle une agence pour un appartement.",
+      "speakers": [{"name": "Sarah", "gender": "female"}, {"name": "Daniel", "gender": "male"}],
+      "lines": [
+        {"speaker": "Sarah", "text": "Good afternoon, Hilltop Lettings, Sarah speaking. How can I help?"},
+        {"speaker": "Daniel", "text": "Hi, I'm calling about the two-bedroom flat on Park Road. Is it still available?"},
+        {"speaker": "Sarah", "text": "It is, yes. It's on the third floor, fully furnished, and it's just been redecorated."},
+        {"speaker": "Daniel", "text": "Great. How much is the rent, and are bills included?"},
+        {"speaker": "Sarah", "text": "It's nine hundred and fifty a month. Water is included, but electricity and internet aren't."},
+        {"speaker": "Daniel", "text": "Okay. Is there a lift? I've got a bike and a lot of boxes."},
+        {"speaker": "Sarah", "text": "I'm afraid not, but there's a storage room for bikes on the ground floor."},
+        {"speaker": "Daniel", "text": "That's fine. Could I come and see it this week?"},
+        {"speaker": "Sarah", "text": "How about Thursday at six? The previous tenant will have moved out by then."},
+        {"speaker": "Daniel", "text": "Thursday at six is perfect. Thanks very much."}
+      ],
+      "glossary": [{"word": "available", "meaning_fr": "disponible", "note": ""}, {"word": "fully furnished", "meaning_fr": "entièrement meublé", "note": ""}, {"word": "lift", "meaning_fr": "ascenseur", "note": "elevator (US)"}, {"word": "tenant", "meaning_fr": "locataire", "note": ""}, {"word": "I'm afraid not", "meaning_fr": "malheureusement non", "note": "formule polie"}],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "Which floor is the flat on?", "options": ["Ground floor", "Second floor", "Third floor", "Fourth floor"], "answer": "Third floor", "explanation_fr": "« It's on the third floor »"},
+        {"type": "mcq", "skill": "comprehension", "question": "Which bill is included in the rent?", "options": ["Electricity", "Internet", "Water", "All bills"], "answer": "Water", "explanation_fr": "« Water is included, but electricity and internet aren't. »"},
+        {"type": "true_false", "skill": "comprehension", "question": "The building has a lift.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« I'm afraid not » : il n'y a pas d'ascenseur."},
+        {"type": "mcq", "skill": "comprehension", "question": "Where can Daniel keep his bike?", "options": ["In the flat", "In a storage room on the ground floor", "In the street", "In the lift"], "answer": "In a storage room on the ground floor", "explanation_fr": "« there's a storage room for bikes on the ground floor »"},
+        {"type": "mcq", "skill": "comprehension", "question": "When will Daniel visit the flat?", "options": ["Tuesday at six", "Thursday at six", "Thursday at seven", "This weekend"], "answer": "Thursday at six", "explanation_fr": "« Thursday at six is perfect. »"}
+      ]
+    },
+    {
+      "id": "d_b2_project", "level": "B2", "title": "A Project Running Late",
+      "context_fr": "Deux collègues font le point sur un projet en retard.",
+      "speakers": [{"name": "Olivia", "gender": "female"}, {"name": "Marcus", "gender": "male"}],
+      "lines": [
+        {"speaker": "Olivia", "text": "Marcus, have you got a minute? I wanted to catch up on the website launch."},
+        {"speaker": "Marcus", "text": "Sure. To be honest, we're running about two weeks behind schedule."},
+        {"speaker": "Olivia", "text": "Two weeks? What's holding things up?"},
+        {"speaker": "Marcus", "text": "Mainly the payment system. The supplier keeps changing their requirements, so we've had to redo a lot of the testing."},
+        {"speaker": "Olivia", "text": "That's frustrating. Is there anything we could cut to save time?"},
+        {"speaker": "Marcus", "text": "We could postpone the blog section. Nobody really needs it on day one."},
+        {"speaker": "Olivia", "text": "Good idea. If we drop that, could we still launch on the fifteenth?"},
+        {"speaker": "Marcus", "text": "Probably the twentieth, realistically. But I'd rather under-promise than disappoint the client."},
+        {"speaker": "Olivia", "text": "Fair enough. Let's go with the twentieth, and I'll break the news to the client this afternoon."}
+      ],
+      "glossary": [{"word": "catch up on", "meaning_fr": "faire le point sur", "note": ""}, {"word": "behind schedule", "meaning_fr": "en retard sur le planning", "note": ""}, {"word": "holding things up", "meaning_fr": "qui bloque, qui ralentit", "note": ""}, {"word": "under-promise", "meaning_fr": "promettre moins (pour ne pas décevoir)", "note": ""}, {"word": "break the news", "meaning_fr": "annoncer la (mauvaise) nouvelle", "note": ""}],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "How late is the project?", "options": ["Two days", "One week", "Two weeks", "One month"], "answer": "Two weeks", "explanation_fr": "« we're running about two weeks behind schedule »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What is the main cause of the delay?", "options": ["The blog section", "The payment system supplier", "Olivia", "The client's budget"], "answer": "The payment system supplier", "explanation_fr": "« The supplier keeps changing their requirements »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What do they decide to postpone?", "options": ["The testing", "The payment system", "The blog section", "The whole launch"], "answer": "The blog section", "explanation_fr": "« We could postpone the blog section. »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What new launch date do they choose?", "options": ["The 15th", "The 20th", "The 25th", "The 12th"], "answer": "The 20th", "explanation_fr": "« Let's go with the twentieth »"},
+        {"type": "true_false", "skill": "comprehension", "question": "Marcus will inform the client.", "options": ["True", "False"], "answer": "False", "explanation_fr": "C'est Olivia : « I'll break the news to the client »."}
+      ]
+    }
+  ]
+}

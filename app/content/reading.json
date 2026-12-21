@@ -1,0 +1,138 @@
+{
+  "texts": [
+    {
+      "id": "r_a1_market", "level": "A1", "type": "story", "title": "Saturday at the Market",
+      "text": "Every Saturday, Lucy goes to the market with her grandfather. The market is in the town square, near the old church.\n\nLucy loves the fruit stall. She buys apples, bananas and strawberries. Her grandfather buys bread, cheese and fresh fish. The fish seller is very friendly. His name is Ben and he always tells jokes.\n\nAt eleven o'clock, they drink hot chocolate in a small café. Then they walk home together. Lucy carries the fruit and her grandfather carries the heavy bags.",
+      "summary_fr": "Chaque samedi, Lucy va au marché avec son grand-père ; ils achètent des fruits, du pain, du fromage et du poisson, puis boivent un chocolat chaud avant de rentrer à pied.",
+      "glossary": [
+        {"word": "stall", "meaning_fr": "étal, stand", "note": ""},
+        {"word": "fresh", "meaning_fr": "frais", "note": ""},
+        {"word": "seller", "meaning_fr": "vendeur", "note": "de 'to sell' = vendre"},
+        {"word": "tells jokes", "meaning_fr": "raconte des blagues", "note": ""},
+        {"word": "heavy", "meaning_fr": "lourd", "note": ""}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "Who does Lucy go to the market with?", "options": ["Her mother", "Her grandfather", "Ben", "Her friend"], "answer": "Her grandfather", "explanation_fr": "« Lucy goes to the market with her grandfather. »"},
+        {"type": "true_false", "skill": "comprehension", "question": "The market is near the old church.", "options": ["True", "False"], "answer": "True", "explanation_fr": "« The market is in the town square, near the old church. »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What does the grandfather buy?", "options": ["Apples and bananas", "Bread, cheese and fish", "Hot chocolate", "Strawberries"], "answer": "Bread, cheese and fish", "explanation_fr": "« Her grandfather buys bread, cheese and fresh fish. »"},
+        {"type": "open", "skill": "comprehension", "question": "What do they do at eleven o'clock?", "options": [], "answer": "They drink hot chocolate in a small café.", "explanation_fr": "« At eleven o'clock, they drink hot chocolate in a small café. »"},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Heavy' bags are…", "options": ["light", "difficult to carry", "small", "empty"], "answer": "difficult to carry", "explanation_fr": "Heavy = lourd ; des sacs lourds sont difficiles à porter."},
+        {"type": "mcq", "skill": "vocabulary", "question": "A 'seller' is a person who…", "options": ["buys things", "sells things", "eats fish", "makes bread"], "answer": "sells things", "explanation_fr": "seller vient de to sell (vendre)."}
+      ]
+    },
+    {
+      "id": "r_a2_email", "level": "A2", "type": "email", "title": "A New Job in Dublin",
+      "text": "Hi Marco,\n\nI hope you're well! I'm writing from Dublin. I moved here three weeks ago because I got a job in a software company. The office is beautiful and my colleagues are really nice, but the work is harder than I expected.\n\nThe city is great. It's not too big, so I walk everywhere. The weather is not always good — it rained almost every day last week! — but people are friendly and there's always music in the pubs.\n\nI'm still looking for a flat. At the moment I'm staying with a family, which is fine, but I want my own place. Flats here are quite expensive.\n\nWhy don't you come and visit me in the spring? You can sleep on my sofa!\n\nTake care,\nJulia",
+      "summary_fr": "Julia a déménagé à Dublin pour un travail dans une entreprise de logiciels ; elle aime la ville mais cherche encore un appartement et invite Marco au printemps.",
+      "glossary": [
+        {"word": "moved", "meaning_fr": "a déménagé, s'est installée", "note": "to move = déménager"},
+        {"word": "colleagues", "meaning_fr": "collègues", "note": ""},
+        {"word": "than I expected", "meaning_fr": "que ce que j'imaginais", "note": ""},
+        {"word": "flat", "meaning_fr": "appartement (GB)", "note": "apartment en anglais américain"},
+        {"word": "own place", "meaning_fr": "son propre logement", "note": ""},
+        {"word": "Take care", "meaning_fr": "Prends soin de toi", "note": "formule de fin de message"}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "Why did Julia move to Dublin?", "options": ["To study", "For a job", "To live with a family", "For the music"], "answer": "For a job", "explanation_fr": "« I moved here three weeks ago because I got a job in a software company. »"},
+        {"type": "true_false", "skill": "comprehension", "question": "Julia finds her work easy.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« the work is harder than I expected »"},
+        {"type": "mcq", "skill": "comprehension", "question": "Where is Julia living now?", "options": ["In her own flat", "In a hotel", "With a family", "In the office"], "answer": "With a family", "explanation_fr": "« At the moment I'm staying with a family »"},
+        {"type": "open", "skill": "comprehension", "question": "What does Julia invite Marco to do?", "options": [], "answer": "To visit her in Dublin in the spring (and sleep on her sofa).", "explanation_fr": "« Why don't you come and visit me in the spring? »"},
+        {"type": "mcq", "skill": "comprehension", "question": "How does Julia move around the city?", "options": ["By bus", "On foot", "By bike", "By car"], "answer": "On foot", "explanation_fr": "« It's not too big, so I walk everywhere. »"},
+        {"type": "mcq", "skill": "vocabulary", "question": "In British English, a 'flat' is…", "options": ["an apartment", "a tyre", "a garden", "a job"], "answer": "an apartment", "explanation_fr": "flat (GB) = apartment (US) = appartement."}
+      ]
+    },
+    {
+      "id": "r_b1_sleep", "level": "B1", "type": "article", "title": "Why Teenagers Need More Sleep",
+      "text": "Parents often complain that their teenage children stay up late and find it almost impossible to get out of bed in the morning. For a long time, this behaviour was blamed on laziness or too much screen time. However, scientists now believe the explanation is mainly biological.\n\nDuring adolescence, the body starts producing melatonin, the hormone that makes us feel sleepy, about two hours later than in childhood. As a result, many teenagers simply do not feel tired before 11 pm, even if they try to go to bed earlier. Since most of them still need between eight and ten hours of sleep, early school start times mean they are often seriously short of rest.\n\nThe consequences are significant. Studies have linked lack of sleep to poorer concentration, lower marks and a higher risk of accidents. Some schools in the United States have decided to start classes later, at around 8:30 or 9 am. The results have been encouraging: attendance has improved and students report feeling more alert.\n\nScreens are not completely innocent, though. The blue light from phones can delay sleep even more, so experts recommend switching devices off at least an hour before bedtime.",
+      "summary_fr": "Le décalage du sommeil des adolescents est surtout biologique (mélatonine plus tardive) ; le manque de sommeil nuit aux résultats, et commencer les cours plus tard donne de bons résultats.",
+      "glossary": [
+        {"word": "stay up late", "meaning_fr": "veiller tard", "note": ""},
+        {"word": "blamed on", "meaning_fr": "attribué à (la faute de)", "note": ""},
+        {"word": "laziness", "meaning_fr": "paresse", "note": ""},
+        {"word": "short of rest", "meaning_fr": "en manque de repos", "note": ""},
+        {"word": "attendance", "meaning_fr": "assiduité, présence", "note": "faux ami : ne veut pas dire 'attente'"},
+        {"word": "alert", "meaning_fr": "éveillé, vif", "note": ""},
+        {"word": "not completely innocent", "meaning_fr": "pas totalement innocents (ont aussi une part de responsabilité)", "note": ""}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "According to scientists, why do teenagers go to bed late?", "options": ["Because they are lazy", "Mainly for biological reasons", "Because of school", "Because they drink coffee"], "answer": "Mainly for biological reasons", "explanation_fr": "« scientists now believe the explanation is mainly biological »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What happens to melatonin during adolescence?", "options": ["It disappears", "It is produced about two hours later", "It is produced earlier", "It makes teenagers less hungry"], "answer": "It is produced about two hours later", "explanation_fr": "« the body starts producing melatonin … about two hours later than in childhood »"},
+        {"type": "true_false", "skill": "comprehension", "question": "Teenagers need less sleep than adults.", "options": ["True", "False"], "answer": "False", "explanation_fr": "Le texte dit qu'ils ont encore besoin de 8 à 10 heures de sommeil."},
+        {"type": "open", "skill": "comprehension", "question": "What were the results when some American schools started later?", "options": [], "answer": "Attendance improved and students felt more alert.", "explanation_fr": "« attendance has improved and students report feeling more alert »"},
+        {"type": "open", "skill": "comprehension", "question": "What do experts recommend about phones?", "options": [], "answer": "Switching them off at least an hour before bedtime.", "explanation_fr": "« experts recommend switching devices off at least an hour before bedtime »"},
+        {"type": "mcq", "skill": "vocabulary", "question": "In paragraph 3, 'attendance' means…", "options": ["waiting", "being present at school", "attention", "good marks"], "answer": "being present at school", "explanation_fr": "attendance = le fait d'être présent ; faux ami avec 'attente'."},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Alert' (paragraph 3) is closest to…", "options": ["awake and attentive", "worried", "angry", "tired"], "answer": "awake and attentive", "explanation_fr": "alert = éveillé, attentif."}
+      ]
+    },
+    {
+      "id": "r_b2_cities", "level": "B2", "type": "documentary", "title": "The Rise of the 15-Minute City",
+      "text": "Imagine being able to reach your workplace, a doctor, a park and your favourite bakery within a quarter of an hour, on foot or by bike. This is the idea behind the \"15-minute city\", a concept popularised by the urbanist Carlos Moreno and adopted, in various forms, by cities such as Paris, Melbourne and Barcelona.\n\nSupporters argue that the model tackles several problems at once. By reducing the need for long car journeys, it cuts pollution and traffic, while giving residents more time for family and leisure. Local shops benefit from increased footfall, and neighbourhoods become more lively and, arguably, safer.\n\nCritics, however, warn that the concept is easier to apply in dense, wealthy city centres than in suburbs, where homes, jobs and services are often far apart. Others fear that improving a neighbourhood could push up property prices, eventually forcing out the very residents it was meant to help. A vocal minority has even claimed — without evidence — that the plans are a way of restricting people's freedom of movement.\n\nWhat seems clear is that the pandemic, by forcing millions to live and work locally, has made many people reconsider what they expect from the place where they live.",
+      "summary_fr": "La « ville du quart d'heure » vise à tout rendre accessible en 15 minutes à pied ou à vélo ; elle a des avantages (pollution, vie locale) mais suscite des critiques (banlieues, hausse des prix).",
+      "glossary": [
+        {"word": "tackles", "meaning_fr": "s'attaque à", "note": "to tackle a problem"},
+        {"word": "footfall", "meaning_fr": "fréquentation (nombre de passants/clients)", "note": ""},
+        {"word": "arguably", "meaning_fr": "on peut dire que, sans doute", "note": "nuance prudente"},
+        {"word": "push up", "meaning_fr": "faire grimper", "note": ""},
+        {"word": "forcing out", "meaning_fr": "chasser, évincer", "note": ""},
+        {"word": "vocal minority", "meaning_fr": "minorité qui se fait entendre", "note": ""},
+        {"word": "reconsider", "meaning_fr": "reconsidérer, repenser", "note": ""}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "What is the main idea of the 15-minute city?", "options": ["Building more roads", "Having essential places close to home", "Working only 15 minutes a day", "Moving people to the suburbs"], "answer": "Having essential places close to home", "explanation_fr": "« reach your workplace, a doctor, a park … within a quarter of an hour »"},
+        {"type": "mcq", "skill": "comprehension", "question": "Which benefit is NOT mentioned by supporters?", "options": ["Less pollution", "More time for leisure", "Cheaper housing", "More customers for local shops"], "answer": "Cheaper housing", "explanation_fr": "Au contraire, les critiques craignent une hausse des prix de l'immobilier."},
+        {"type": "true_false", "skill": "comprehension", "question": "According to critics, the concept works equally well in suburbs.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« easier to apply in dense, wealthy city centres than in suburbs »"},
+        {"type": "open", "skill": "comprehension", "question": "Why might the model hurt the residents it was meant to help?", "options": [], "answer": "Because improving the area could raise property prices and force them to leave.", "explanation_fr": "« could push up property prices, eventually forcing out the very residents it was meant to help »"},
+        {"type": "mcq", "skill": "comprehension", "question": "How does the writer present the claim about restricting freedom?", "options": ["As a proven fact", "As unsupported by evidence", "As the main criticism", "As the official goal"], "answer": "As unsupported by evidence", "explanation_fr": "« claimed — without evidence — »"},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Footfall' (paragraph 2) refers to…", "options": ["the number of people visiting a place", "a type of shoe", "an accident", "a tax"], "answer": "the number of people visiting a place", "explanation_fr": "footfall = fréquentation, nombre de passants."},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Arguably' shows that the writer is…", "options": ["being cautious", "angry", "completely sure", "joking"], "answer": "being cautious", "explanation_fr": "arguably = on pourrait soutenir que : nuance prudente."}
+      ]
+    },
+    {
+      "id": "r_c1_attention", "level": "C1", "type": "science", "title": "The Myth of the Goldfish Attention Span",
+      "text": "Few statistics have enjoyed as long a life as the claim that the average human attention span has shrunk to eight seconds — one second shorter than that of a goldfish. The figure, which circulated widely after appearing in a 2015 marketing report, has been quoted by journalists, politicians and conference speakers ever since. There is just one problem: it has no credible scientific basis.\n\nResearchers who tried to trace the number found that the original source could not be located, and psychologists point out that \"attention span\" is not a single, fixed quantity that can be measured in seconds. How long we stay focused depends heavily on the task, our motivation and our surroundings: the same person who abandons a dull article after a few lines may spend three hours absorbed in a novel or a video game.\n\nThat is not to say that our relationship with attention has remained unchanged. Studies of computer users suggest that people switch between screens and tasks far more frequently than they did two decades ago, and frequent interruptions are known to carry a cognitive cost. Yet the evidence points less to a biological decline than to environments deliberately engineered to capture and fragment our attention.\n\nThe persistence of the goldfish myth is, in itself, revealing: a memorable, alarming number spreads far more readily than a nuanced explanation — which is, perhaps, the most convincing illustration of how our attention is actually captured.",
+      "summary_fr": "Le chiffre des « 8 secondes d'attention, moins qu'un poisson rouge » n'a pas de base scientifique ; l'attention dépend du contexte, et c'est surtout notre environnement numérique qui la fragmente.",
+      "glossary": [
+        {"word": "attention span", "meaning_fr": "capacité / durée d'attention", "note": ""},
+        {"word": "shrunk", "meaning_fr": "rétréci, diminué", "note": "shrink – shrank – shrunk"},
+        {"word": "trace", "meaning_fr": "retrouver l'origine de", "note": ""},
+        {"word": "dull", "meaning_fr": "ennuyeux, terne", "note": ""},
+        {"word": "absorbed in", "meaning_fr": "absorbé par, plongé dans", "note": ""},
+        {"word": "engineered", "meaning_fr": "conçus (délibérément)", "note": ""},
+        {"word": "readily", "meaning_fr": "facilement, volontiers", "note": ""}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "What is the writer's main point about the 'eight seconds' figure?", "options": ["It is accurate but exaggerated", "It lacks a credible scientific source", "It comes from a psychology study", "It applies only to children"], "answer": "It lacks a credible scientific source", "explanation_fr": "« it has no credible scientific basis » ; la source originale est introuvable."},
+        {"type": "mcq", "skill": "comprehension", "question": "Why do psychologists reject measuring attention span in seconds?", "options": ["Because it varies with the task, motivation and surroundings", "Because goldfish cannot be studied", "Because it is too long to measure", "Because it never changes"], "answer": "Because it varies with the task, motivation and surroundings", "explanation_fr": "« How long we stay focused depends heavily on the task, our motivation and our surroundings »"},
+        {"type": "true_false", "skill": "comprehension", "question": "The writer claims that nothing has changed in how we use our attention.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« That is not to say that our relationship with attention has remained unchanged » : nous changeons de tâche plus souvent."},
+        {"type": "open", "skill": "comprehension", "question": "According to the text, what mainly explains our fragmented attention today?", "options": [], "answer": "Environments (technologies) designed on purpose to capture and fragment our attention, not a biological decline.", "explanation_fr": "« less to a biological decline than to environments deliberately engineered to capture and fragment our attention »"},
+        {"type": "open", "skill": "comprehension", "question": "Why does the writer find the persistence of the myth 'revealing'?", "options": [], "answer": "Because a memorable, alarming number spreads more easily than a nuanced explanation, which shows how attention is captured.", "explanation_fr": "Dernier paragraphe : un chiffre frappant se diffuse mieux qu'une explication nuancée."},
+        {"type": "mcq", "skill": "vocabulary", "question": "A 'dull' article is…", "options": ["boring", "short", "difficult", "funny"], "answer": "boring", "explanation_fr": "dull = ennuyeux, terne."},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Spreads far more readily' means it spreads…", "options": ["much more easily", "much more slowly", "more accurately", "more rarely"], "answer": "much more easily", "explanation_fr": "readily = facilement, rapidement ; far = beaucoup (devant un comparatif)."}
+      ]
+    },
+    {
+      "id": "r_c2_translation", "level": "C2", "type": "article", "title": "Lost — and Found — in Translation",
+      "text": "It has become something of a truism that poetry is \"what gets lost in translation\", a quip usually attributed, perhaps apocryphally, to Robert Frost. Yet the history of literature tells a more ambivalent story. Without translators, most readers would never have encountered Homer, Tolstoy or Murasaki Shikibu; and a good many translations have themselves become canonical, shaping the target language as profoundly as any original work.\n\nThe translator's dilemma is as old as the profession. Fidelity to the letter risks producing prose that is accurate yet lifeless; fidelity to the spirit invites the charge of taking undue liberties. Most practitioners steer a course between the two, making countless micro-decisions about rhythm, register and connotation that readers seldom notice — and are not meant to.\n\nMachine translation has unsettled this picture without resolving it. Today's systems render everyday prose with a fluency that would have seemed fanciful a decade ago, and for many practical purposes they are indispensable. But fluency is not the same as judgement. A pun, an allusion or a deliberately jarring turn of phrase can be smoothed into blandness precisely because the software is optimised to produce what is most probable, whereas literature often thrives on the improbable.\n\nPerhaps, then, the more interesting question is not what is lost in translation, but what is gained: the new readers, the fresh interpretations, and the subtle enrichment of a language that has had to stretch to accommodate a foreign way of seeing.",
+      "summary_fr": "La traduction littéraire oscille entre fidélité à la lettre et à l'esprit ; la traduction automatique est fluide mais manque de jugement face aux jeux de mots et à l'improbable ; la traduction apporte aussi beaucoup.",
+      "glossary": [
+        {"word": "truism", "meaning_fr": "lieu commun, évidence", "note": ""},
+        {"word": "quip", "meaning_fr": "bon mot, boutade", "note": ""},
+        {"word": "apocryphally", "meaning_fr": "de façon apocryphe (attribution douteuse)", "note": ""},
+        {"word": "undue liberties", "meaning_fr": "libertés excessives", "note": ""},
+        {"word": "steer a course", "meaning_fr": "trouver une voie, naviguer", "note": "métaphore maritime"},
+        {"word": "fanciful", "meaning_fr": "chimérique, fantaisiste", "note": ""},
+        {"word": "jarring", "meaning_fr": "discordant, qui heurte", "note": ""},
+        {"word": "thrives on", "meaning_fr": "se nourrit de, prospère grâce à", "note": ""}
+      ],
+      "questions": [
+        {"type": "mcq", "skill": "comprehension", "question": "How does the writer view the claim that poetry is 'what gets lost in translation'?", "options": ["As only partly true", "As completely accurate", "As a proven quotation from Frost", "As irrelevant to literature"], "answer": "As only partly true", "explanation_fr": "« the history of literature tells a more ambivalent story »"},
+        {"type": "mcq", "skill": "comprehension", "question": "What is the 'translator's dilemma'?", "options": ["Choosing between literal accuracy and capturing the spirit", "Choosing which books to translate", "Working for little money", "Using machines or not"], "answer": "Choosing between literal accuracy and capturing the spirit", "explanation_fr": "« Fidelity to the letter … fidelity to the spirit … »"},
+        {"type": "true_false", "skill": "comprehension", "question": "The writer thinks machine translation has solved the translator's dilemma.", "options": ["True", "False"], "answer": "False", "explanation_fr": "« has unsettled this picture without resolving it »"},
+        {"type": "open", "skill": "comprehension", "question": "Why can software weaken puns or allusions, according to the text?", "options": [], "answer": "Because it is optimised to produce the most probable wording, while literature often relies on the improbable.", "explanation_fr": "« optimised to produce what is most probable, whereas literature often thrives on the improbable »"},
+        {"type": "open", "skill": "comprehension", "question": "According to the last paragraph, what can be gained through translation?", "options": [], "answer": "New readers, fresh interpretations and the enrichment of the target language.", "explanation_fr": "« the new readers, the fresh interpretations, and the subtle enrichment of a language »"},
+        {"type": "mcq", "skill": "vocabulary", "question": "A 'quip' is…", "options": ["a witty remark", "a long poem", "a translation error", "a formal speech"], "answer": "a witty remark", "explanation_fr": "quip = bon mot, remarque spirituelle."},
+        {"type": "mcq", "skill": "vocabulary", "question": "'Literature often thrives on the improbable' means literature…", "options": ["benefits from the unexpected", "avoids surprises", "is rarely successful", "depends on statistics"], "answer": "benefits from the unexpected", "explanation_fr": "to thrive on = prospérer grâce à."}
+      ]
+    }
+  ]
+}
