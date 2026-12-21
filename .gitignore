@@ -1,0 +1,84 @@
+# =====================================================================
+# English Coach — ne jamais versionner de secrets ni de données personnelles
+# (les données de l'application vivent dans %LOCALAPPDATA%\EnglishLearning,
+#  hors du dépôt ; ces règles sont une protection supplémentaire)
+# =====================================================================
+
+# --- Clés, secrets, configuration locale
+config.json
+config.*.json
+*.local.json
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+secrets*
+credentials*
+*api_key*
+*apikey*
+*.secret
+
+# --- Données utilisateur : bases SQLite, sauvegardes, exports
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+backups/
+backup/
+*.bak
+*.backup
+english-coach-export*.json
+export*.json
+data/
+userdata/
+
+# --- Journaux et fichiers générés à l'exécution
+*.log
+*.log.*
+logs/
+e2e-out/
+screenshots/
+*.png.tmp
+*.tmp
+*.temp
+*.swp
+*~
+
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Node (scripts de test e2e, aucune dépendance installée)
+node_modules/
+npm-debug.log*
+
+# --- Éditeurs / système
+.vscode/
+.idea/
+.claude/
+*.code-workspace
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
