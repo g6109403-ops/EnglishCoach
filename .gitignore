@@ -43,6 +43,24 @@ export*.json
 data/
 userdata/
 
+# --- Photos de cours (stockées hors du projet, dans %LOCALAPPDATA% ; protection supplémentaire)
+lessons/
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.heif
+*.avif
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.png
+!web/**/*.png
+# cours scannés ou exportés
+*.pdf
+*.zip
+
 # --- Journaux et fichiers générés à l'exécution
 *.log
 *.log.*
@@ -52,8 +70,11 @@ screenshots/
 *.png.tmp
 *.tmp
 *.temp
+tmp/
+temp/
 *.swp
 *~
+~$*
 
 # --- Python
 __pycache__/
