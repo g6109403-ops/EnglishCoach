@@ -194,20 +194,22 @@ class GeminiClient:
         self.last_error = None
         return models
 
-    def generate(self, system, contents, schema=None, temperature=0.7, max_tokens=8192):
-        """contents: liste [{'role': 'user'|'model', 'text': ...}] ou chaîne."""
+    def generate(self, system, contents, schema=None, temperature=0.7, max_tokens=8192, timeout=None):
+        """contents: liste [{'role': 'user'|'model', 'text': ...} ou {'role', 'parts': [...]}] ou chaîne."""
         if isinstance(contents, str):
             contents = [{"role": "user", "text": contents}]
         model = self._model()
         # Réponses courtes (conversation, correction, aide) : un modèle sain répond en < 15 s ;
         # au-delà, il est probablement saturé et mieux vaut basculer vite sur un autre.
-        req_timeout = min(self.timeout, 35) if max_tokens <= 4096 else self.timeout
+        req_timeout = timeout or (min(self.timeout, 35) if max_tokens <= 4096 else self.timeout)
         gen = {"temperature": temperature, "maxOutputTokens": max_tokens}
         if schema is not None:
             gen["responseMimeType"] = "application/json"
             gen["responseSchema"] = schema
+        # Un message peut fournir directement ses "parts" (texte + images inline_data, pour l'analyse de cours).
         body = {
-            "contents": [{"role": c["role"], "parts": [{"text": c["text"]}]} for c in contents],
+            "contents": [{"role": c["role"], "parts": c["parts"] if "parts" in c else [{"text": c["text"]}]}
+                         for c in contents],
             "generationConfig": gen,
         }
         if system:
@@ -297,10 +299,11 @@ class GeminiClient:
                     continue
                 raise
 
-    def generate_json(self, system, contents, schema, temperature=0.7, max_tokens=8192):
+    def generate_json(self, system, contents, schema, temperature=0.7, max_tokens=8192, timeout=None):
         last = None
         for _ in range(2):
-            text = self.generate(system, contents, schema=schema, temperature=temperature, max_tokens=max_tokens)
+            text = self.generate(system, contents, schema=schema, temperature=temperature, max_tokens=max_tokens,
+                                 timeout=timeout)
             try:
                 return parse_json_text(text)
             except ValueError as e:

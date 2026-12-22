@@ -14,6 +14,7 @@ Application Windows légère pour apprendre l'anglais : conversation avec un pro
 | Accueil | Plan du jour (révisions, nouveaux mots, point faible, compétence la moins travaillée, erreurs à corriger), objectif quotidien, série de jours |
 | Test de niveau | Test adaptatif A1 → C2 (grammaire, vocabulaire, lecture, écoute) au premier lancement, refaisable à tout moment |
 | Mon parcours | Étapes du niveau validées par vos résultats réels, objectifs quotidiens/hebdomadaires, points faibles |
+| Mes cours | Importez les photos de vos propres leçons : Gemini lit le cours (tableaux, annotations manuscrites, attentes du professeur), vous le vérifiez, puis un parcours de 4 à 7 étapes adaptatives et une évaluation finale exigeante sont construits à partir de **votre** cours |
 | Conversation IA | Mode naturel (bilan à la fin) ou professeur (corrections immédiates expliquées en français), 3 personnalités, 16 sujets et jeux de rôle, aide « que répondre ? », traduction, dictée vocale, lecture audio |
 | Grammaire | 15 thèmes avec fiches de règles, ~120 exercices intégrés, exercices illimités générés par l'IA (8 formats), carnet d'erreurs |
 | Vocabulaire | 8 catégories (200 mots avec API, exemples, synonymes), 88 verbes irréguliers, liste personnelle, flashcards en répétition espacée (SM-2) dans les deux sens |
@@ -21,6 +22,17 @@ Application Windows légère pour apprendre l'anglais : conversation avec un pro
 | Écoute & oral | Dictées corrigées mot à mot, dialogues à plusieurs voix, prononciation par reconnaissance vocale |
 | Statistiques | Niveau, mots retenus, exercices, taux de réussite, temps d'étude actif, courbes sur 30 jours, compétences, historique — uniquement des données réelles |
 | Paramètres | Profil, objectifs, thème clair/sombre, clé et modèle Gemini, voix, export/import des données |
+
+### Mes cours (apprendre avec ses propres leçons)
+
+1. **Importer** : photographiez la leçon avec votre téléphone, transférez les photos sur le PC, puis déposez-les dans l'application (JPG, PNG ou WEBP, 10 pages maximum, 15 Mo par fichier). Pages réordonnables, remplaçables, supprimables, pivotables. L'application est volontairement limitée au PC (`127.0.0.1`) : elle n'est pas accessible depuis le téléphone.
+2. **Analyse** : les images sont redimensionnées et compressées **sur le PC** (2000 px au plus), puis envoyées **une seule fois à Gemini**. Les zones illisibles sont signalées, jamais inventées ; les compléments proposés par l'IA sont séparés du cours.
+3. **Vérifier** : corrigez les règles, exemples, exceptions et attentes détectées. Seul ce cours validé sert ensuite (sous forme de texte : les images ne sont plus renvoyées, sauf réanalyse explicite d'une page).
+4. **Objectif** : niveau de langue A1 → C2, objectif, consignes du professeur (oral, contenu du prochain contrôle, points sur lesquels il a insisté), temps disponible. Le niveau règle la langue des exercices (vocabulaire, longueur, complexité) ; **les règles du cours sont toujours exigées**, quel que soit le niveau.
+5. **Parcours et exercices** : 11 formats choisis selon le cours (traduction, construction de phrases, correction d'erreurs, production libre, mise en situation…). Correction détaillée : une réponse différente mais correcte est acceptée, le type d'erreur est indiqué, une correction incertaine est signalée. Étapes de remédiation ajoutées automatiquement sur les notions fragiles.
+6. **Bilan** : l'objectif n'est validé que si **tous** les critères sont remplis (score pondéré par la difficulté ≥ 75 %, chaque notion ≥ 60 %, toutes les notions évaluées, production ≥ 65 %, exercices difficiles ≥ 60 %, au moins 8 exercices). Sinon, un parcours de révision ciblé est proposé.
+
+Les photos sont stockées dans `%LOCALAPPDATA%\EnglishLearning\lessons\` (jamais dans le dépôt) et supprimées avec la leçon. Évitez de photographier des informations personnelles.
 
 **À propos de la prononciation** : la reconnaissance vocale du navigateur indique quels mots ont été compris, ce qui est un bon indicateur d'intelligibilité. Elle **n'évalue pas l'accent** et l'application ne prétend pas le faire. Dans Edge, l'audio du micro est traité par le service en ligne de reconnaissance vocale de Microsoft.
 
@@ -73,13 +85,13 @@ Alternative : définir la variable d'environnement `GEMINI_API_KEY` (prioritaire
 - Requêtes d'écriture protégées contre les sites tiers (en-tête personnalisé + vérification de l'origine) ; politique de sécurité du contenu (CSP) sur l'interface.
 
 **Données**
-- Toutes vos données (progression, conversations, mots, configuration) sont dans `%LOCALAPPDATA%\EnglishLearning\`, **en dehors du dépôt Git**. Le `.gitignore` exclut en plus, par sécurité, bases SQLite, sauvegardes, exports, journaux, fichiers de configuration et de clés.
+- Toutes vos données (progression, conversations, mots, photos de cours, configuration) sont dans `%LOCALAPPDATA%\EnglishLearning\`, **en dehors du dépôt Git**. Le `.gitignore` exclut en plus, par sécurité, bases SQLite, sauvegardes, exports, journaux, fichiers de configuration et de clés.
 
 **Avant de publier une modification**, vérifiez que `git status` ne liste aucun fichier de données, de configuration ou de journal, et qu'aucune clé ne figure dans le code (`git grep -nE "AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{20,}"` ne doit rien trouver). Si une clé a été publiée par erreur, **révoquez-la immédiatement** sur aistudio.google.com : la supprimer du dépôt ne suffit pas.
 
 ## Données et sauvegardes
 
-- Emplacement : `%LOCALAPPDATA%\EnglishLearning\` (`data.db`, `config.json`, `backups\`, `app.log`). Ce dossier est créé automatiquement au premier lancement.
+- Emplacement : `%LOCALAPPDATA%\EnglishLearning\` (`data.db`, `config.json`, `lessons\`, `backups\`, `app.log`). Ce dossier est créé automatiquement au premier lancement.
 - Une copie de sauvegarde automatique est faite chaque jour (7 dernières conservées), ainsi qu'avant tout import ou réinitialisation.
 - **Paramètres → Exporter mes données** produit un fichier JSON (sans la clé API) réimportable sur un autre PC.
 
@@ -96,6 +108,8 @@ app/                    serveur local Python (bibliothèque standard uniquement)
   main.py               démarrage, instance unique, ouverture de la fenêtre
   server.py             HTTP sur 127.0.0.1 uniquement, protections Host/Origin/CSRF
   core.py               logique pédagogique (parcours, niveau, plan du jour, statistiques)
+  lessons.py            « Mes cours » : pages, analyse, parcours adaptatif, évaluation finale
+  lesson_prompts.py     consignes et schémas Gemini propres à « Mes cours »
   gemini.py             client REST Gemini (JSON structuré, erreurs, bascule de modèle)
   prompts.py            consignes et schémas envoyés à Gemini
   evaluate.py, srs.py   correction locale des réponses, répétition espacée
@@ -111,7 +125,7 @@ Pourquoi pas Electron ? Une application Electron pèse 150 Mo ou plus et embarqu
 ## Tests
 
 ```powershell
-python -m unittest discover -s tests -v                          # backend (27 tests)
+python -m unittest discover -s tests -v                          # backend (44 tests)
 powershell -ExecutionPolicy Bypass -File tests\run_e2e.ps1       # interface complète dans Edge (nécessite Node 22+)
 ```
 

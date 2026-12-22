@@ -91,6 +91,8 @@ class Coach:
             except Exception:
                 pass
         self._load_content()
+        from .lessons import LessonService
+        self.lessons = LessonService(self)
 
     # ================================================================ contenu
     def _load_content(self):
@@ -1449,4 +1451,8 @@ class Coach:
         except Exception:
             pass
         self.db.reset_all()
+        try:
+            self.lessons.reset_files(os.path.join(self.data_dir, "backups"))
+        except OSError:
+            pass
         return {"ok": True}

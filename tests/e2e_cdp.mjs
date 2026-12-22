@@ -280,6 +280,166 @@ try {
     expectAiErrors = false;
     if (await ev('return !!document.querySelector(".chat-err")')) throw new Error('le renvoi a échoué');
   });
+  // ---------------------------------------------------------------- Mes cours
+  const ANSWERS = `[["(Tom)","Tom's"],["(girls)","girls'"],["Le livre de Paul","Paul's book is lying on the table"],["parents's","My parents' house is big."],["two brothers","My brothers' room is tidy."]]`;
+  // Répond à toute la série en cours ; wrongFirst : nombre de premières réponses volontairement fausses (notion n1).
+  async function playSeries(wrongFirst = 0, stopSel = '#to-path, .result-hero') {
+    let wrong = wrongFirst;
+    for (let i = 0; i < 30; i++) {
+      if (await ev(`return !!document.querySelector(${JSON.stringify(stopSel)})`)) return;
+      await waitFor('#go', 10000);
+      const isMcq = await ev('return !!document.querySelector(".option")');
+      const p = await text('.ex-prompt .txt');
+      const bad = wrong > 0 && (p.includes('(Tom)') || p.includes('Where is'));
+      if (bad) wrong -= 1;
+      if (isMcq) {
+        await ev(`const o=[...document.querySelectorAll('.option')].find(b=>b.dataset.opt===${JSON.stringify(bad ? 'my fathers' : "my father's")}) || document.querySelector('.option'); o.click(); return 1`);
+      } else {
+        await ev(`const p=${JSON.stringify(p)}; const a=(${ANSWERS}).find(x=>p.includes(x[0])); const e=document.querySelector('#ans'); e.value=${bad ? '"Toms"' : '(a ? a[1] : "Anna\'s cat")'}; return 1`);
+        await click('#go');
+      }
+      await waitFor('.feedback', 10000);
+      if (bad && i < 2) await shot('30-lesson-feedback-wrong');
+      if (!bad && p.includes('Le livre de Paul')) await shot('31-lesson-feedback-ai-accepted');
+      await click('#go');
+      await sleep(250);
+    }
+  }
+  await check('Mes cours : import de plusieurs pages (dépôt, tri, formats refusés, image géante)', async () => {
+    await go('#/lessons');
+    await waitFor('#new');
+    await shot('32-lessons-empty');
+    await click('#new');
+    await waitFor('#drop');
+    await ev(`
+      window.__t=[]; new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>window.__t.push(n.textContent))))
+        .observe(document.getElementById('toasts'),{childList:true});
+      const mk=(w,h,lines)=>new Promise(res=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+        x.fillStyle='#fffdf4';x.fillRect(0,0,w,h);x.fillStyle='#1d2433';x.font='bold '+Math.round(w/22)+'px Segoe UI';
+        lines.forEach((l,i)=>{x.fillText(l,w*0.07,h*0.1+i*w/14); x.font=Math.round(w/30)+'px Segoe UI';});c.toBlob(res,'image/png');});
+      const f1=new File([await mk(1240,1754,['The possessive case',"Tom's bike — my sister's dog","Plural: the girls' room"])],'cours-1.png',{type:'image/png'});
+      const f2=new File([await mk(5000,3800,['Page 2 (photo très grande)',"Irregular plural: children's"])],'cours-2.png',{type:'image/png'});
+      const f3=new File([await mk(1754,1240,['Page 3 (en paysage)','Exercises 1-3'])],'cours-3.png',{type:'image/png'});
+      const huge=new File([new Uint8Array(16*1024*1024)],'enorme.jpg',{type:'image/jpeg'});
+      const gif=new File([new Uint8Array(2000)],'anim.gif',{type:'image/gif'});
+      const dt=new DataTransfer();[f3,huge,f1,gif,f2].forEach(f=>dt.items.add(f));
+      document.querySelector('#drop').dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true}));
+      return 1`);
+    for (let i = 0; i < 60 && (await ev('return document.querySelectorAll(".page-thumb").length')) < 3; i++) await sleep(250);
+    const toasts = await ev('return window.__t.join(" | ")');
+    if (!toasts.includes('trop volumineux')) throw new Error('fichier de 16 Mo non refusé : ' + toasts);
+    if (!toasts.includes('format non accepté')) throw new Error('GIF non refusé : ' + toasts);
+    const metas = await ev('return [...document.querySelectorAll(".pt-meta")].map(e=>e.textContent)');
+    if (metas.length !== 3) throw new Error('pages : ' + metas.length);
+    if (!metas[1].includes('2000×1520')) throw new Error('image géante non redimensionnée : ' + metas[1]);
+    const names = await ev('return [...document.querySelectorAll(".pt-img img")].map(i=>i.alt)');
+    if (names.join() !== 'Page 1,Page 2,Page 3') throw new Error('ordre : ' + names);
+    await shot('33-lesson-import');
+  });
+  await check('Mes cours : réordonner, pivoter (image remplacée), supprimer une page', async () => {
+    const ids = await ev('return [...document.querySelectorAll(".page-thumb")].map(t=>t.dataset.pid)');
+    await ev('document.querySelector(".page-thumb [data-act=right]").click(); return 1');
+    await sleep(700);
+    const ids2 = await ev('return [...document.querySelectorAll(".page-thumb")].map(t=>t.dataset.pid)');
+    if (ids2[0] !== ids[1] || ids2[1] !== ids[0]) throw new Error('ordre inchangé');
+    await ev('document.querySelectorAll(".page-thumb")[2].querySelector("[data-act=rotate]").click(); return 1');
+    for (let i = 0; i < 40 && !(await ev('return (document.querySelectorAll(".pt-meta")[2]||{}).textContent?.includes("1240×1754")')); i++) await sleep(200);
+    if (!(await ev('return document.querySelectorAll(".pt-meta")[2].textContent.includes("1240×1754")'))) throw new Error('rotation non appliquée');
+    await ev('document.querySelectorAll(".page-thumb")[2].querySelector("[data-act=delete]").click(); return 1');
+    await waitFor('.modal [data-act=yes]');
+    await click('.modal [data-act=yes]');
+    await sleep(700);
+    if ((await ev('return document.querySelectorAll(".page-thumb").length')) !== 2) throw new Error('page non supprimée');
+  });
+  await check('Mes cours : Gemini indisponible pendant l\'analyse → message clair, pages conservées', async () => {
+    expectAiErrors = true;
+    await ev(`return fetch('/api/ai/key',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'EnglishCoach'},body:JSON.stringify({key:'AIzaDOWN_e2e_key_000000000'})}).then(r=>r.json())`);
+    await click('#analyse');
+    await waitFor('#an-err .alert', 15000);
+    await shot('45-lesson-analysis-error');
+    if ((await ev('return document.querySelectorAll(".page-thumb").length')) !== 2) throw new Error('pages perdues');
+    await ev(`return fetch('/api/ai/key',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'EnglishCoach'},body:JSON.stringify({key:'AIzaGOOD_e2e_key_0000000000'})}).then(r=>r.json())`);
+    expectAiErrors = false;
+  });
+  await check('Mes cours : analyse par Gemini puis vérification du cours détecté', async () => {
+    await click('#analyse');
+    await waitFor('#validate', 15000);
+    await shot('34-lesson-review');
+    const t = await ev('return document.body.innerText');
+    if (!t.includes('Compléments proposés par Gemini') || !t.includes('absents de votre cours')) throw new Error('compléments non séparés');
+    await type('#r-title', 'Le génitif — mon cours');
+    await type('#e-text', 'Savoir écrire l\'apostrophe des pluriels');
+    await click('#e-add');
+    await sleep(200);
+    await click('#validate');
+    await waitFor('#lvls', 8000);
+  });
+  await check('Mes cours : objectif, niveau de langue et attentes du professeur', async () => {
+    await click('[data-l="B2"]');
+    await click('[data-p="exam"]');
+    await type('#t-oral', 'Bien apprendre les exceptions');
+    await type('#t-scope', 'Contrôle : exercices 1 à 3');
+    await ev('const s=document.querySelector("#minutes"); s.value="45"; return 1');
+    await shot('35-lesson-goal');
+    await click('#make');
+    await waitFor('.step-list', 15000);
+    await shot('36-lesson-path');
+  });
+  await check('Mes cours : étape avec erreurs → corrections détaillées et remédiation', async () => {
+    await click('[data-run="0"]');
+    await waitFor('.rule-card', 15000);
+    await shot('37-lesson-step-intro');
+    await click('#go');
+    await playSeries(2);
+    await waitFor('#to-path', 10000);
+    const t = await ev('return document.body.innerText');
+    if (!/remédiation/i.test(t)) throw new Error('pas de remédiation proposée');
+    await shot('38-lesson-step-result');
+  });
+  await check('Mes cours : reprise après rechargement, parcours puis évaluation finale', async () => {
+    await send('Page.reload');
+    await sleep(1500);
+    await go('#/lessons');
+    await waitFor('.lesson-card');
+    await shot('39-lessons-library');
+    await click('.lesson-card');
+    await waitFor('.step-list');
+    if (!(await ev('return !!document.querySelector(".step-list li.remedial")'))) throw new Error('remédiation perdue');
+    for (let s = 0; s < 8; s++) {
+      if (await ev('return !!document.querySelector(".result-hero")')) break;
+      await waitFor('[data-run]', 10000);
+      await ev('document.querySelector("[data-run]").click(); return 1');
+      await waitFor('#go', 15000);
+      if (await ev('return /Évaluation finale/.test(document.querySelector(".tag")?.textContent||"")')) await shot('40-lesson-final-intro');
+      await click('#go');
+      await playSeries(0);
+      if (await ev('return !!document.querySelector("#to-path")')) await click('#to-path');
+      await sleep(400);
+    }
+    await waitFor('.result-hero', 10000);
+    const verdict = await text('.result-hero h2');
+    log.push('   bilan : ' + verdict + ' — ' + (await text('.result-hero .score-big')));
+    if ((await ev('return document.querySelectorAll(".crit").length')) < 5) throw new Error('critères absents');
+    await shot('41-lesson-result');
+    await click('#theme-toggle');
+    await sleep(300);
+    await shot('43-lesson-result-dark');
+    await click('.stepper [data-go="review"]');
+    await waitFor('#validate');
+    await sleep(300);
+    await shot('44-lesson-review-dark');
+    await click('#theme-toggle');
+  });
+  await check('Mes cours : suppression d\'une leçon', async () => {
+    await go('#/lessons');
+    await waitFor('[data-del]');
+    await click('[data-del]');
+    await waitFor('.modal [data-act=yes]');
+    await click('.modal [data-act=yes]');
+    await sleep(800);
+    if (await ev('return document.querySelectorAll(".lesson-card").length')) throw new Error('leçon toujours présente');
+  });
+
   await check('Parcours personnalisé', async () => {
     await go('#/path');
     await waitFor('.path-node');
@@ -316,6 +476,12 @@ try {
     await click('#menu-btn');
     await sleep(400);
     await shot('29-mobile-menu');
+    await go('#/lessons');
+    await waitFor('#new');
+    await click('#new');
+    await waitFor('#drop');
+    await sleep(300);
+    await shot('42-mobile-lesson-import');
     await send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
   });
   await check('Persistance : rechargement de la page', async () => {

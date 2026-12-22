@@ -6,6 +6,7 @@ import { setSpeechPrefs } from './speech.js';
 const NAV = [
   { href: '#/dashboard', icon: 'home', label: 'Accueil' },
   { href: '#/path', icon: 'path', label: 'Mon parcours' },
+  { href: '#/lessons', icon: 'cap', label: 'Mes cours' },
   { href: '#/chat', icon: 'chat', label: 'Conversation IA' },
   { href: '#/grammar', icon: 'book', label: 'Grammaire' },
   { href: '#/vocab', icon: 'cards', label: 'Vocabulaire', badge: 'due' },
@@ -30,6 +31,7 @@ const ROUTES = [
   [/^\/reading(?:\/([\w:]+))?$/, 'reading'],
   [/^\/listening(?:\/(dictation|pronunciation))?$/, 'listening'],
   [/^\/listening\/dialogue\/([\w:]+)$/, 'listening', { dialogue: true }],
+  [/^\/lessons(?:\/(\d+))?$/, 'lessons'],
   [/^\/stats$/, 'stats'],
   [/^\/settings$/, 'settings'],
 ];

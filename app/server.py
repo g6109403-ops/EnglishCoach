@@ -22,6 +22,7 @@ from urllib.parse import parse_qs, urlparse
 from .config import APP_NAME, VERSION, WEB_DIR
 from .core import ApiError, Coach
 from .gemini import GeminiError
+from .lessons import BinaryResponse
 
 log = logging.getLogger("englishlearning")
 
@@ -109,6 +110,28 @@ def build_routes(c: Coach):
         ("POST", r"/api/chat/(\d+)/retry", lambda m, q, b: c.chat_retry(i(m))),
         ("POST", r"/api/chat/(\d+)/recap", lambda m, q, b: c.chat_recap(i(m))),
         ("POST", r"/api/chat/(\d+)/hint", lambda m, q, b: c.chat_hint(i(m))),
+        # mes cours
+        ("GET", r"/api/lessons", lambda m, q, b: c.lessons.list()),
+        ("POST", r"/api/lessons", lambda m, q, b: c.lessons.create(b.get("title", ""))),
+        ("GET", r"/api/lessons/(\d+)", lambda m, q, b: c.lessons.get(i(m))),
+        ("DELETE", r"/api/lessons/(\d+)", lambda m, q, b: c.lessons.delete(i(m))),
+        ("POST", r"/api/lessons/(\d+)/title", lambda m, q, b: c.lessons.rename(i(m), b.get("title", ""))),
+        ("POST", r"/api/lessons/(\d+)/pages", lambda m, q, b: c.lessons.add_page(i(m), b)),
+        ("POST", r"/api/lessons/(\d+)/pages/order", lambda m, q, b: c.lessons.reorder(i(m), b.get("ids"))),
+        ("POST", r"/api/lessons/(\d+)/pages/(\d+)", lambda m, q, b: c.lessons.replace_page(i(m), i(m, 2), b)),
+        ("DELETE", r"/api/lessons/(\d+)/pages/(\d+)", lambda m, q, b: c.lessons.delete_page(i(m), i(m, 2))),
+        ("GET", r"/api/lessons/(\d+)/pages/(\d+)/image", lambda m, q, b: c.lessons.page_image(i(m), i(m, 2))),
+        ("POST", r"/api/lessons/(\d+)/analyze", lambda m, q, b: c.lessons.analyze(i(m), b.get("page_id"))),
+        ("POST", r"/api/lessons/(\d+)/review", lambda m, q, b: c.lessons.save_review(i(m), b)),
+        ("POST", r"/api/lessons/(\d+)/goal", lambda m, q, b: c.lessons.set_goal(i(m), b)),
+        ("POST", r"/api/lessons/(\d+)/plan", lambda m, q, b: c.lessons.generate_plan(i(m))),
+        ("POST", r"/api/lessons/(\d+)/steps/(\d+)/start",
+         lambda m, q, b: c.lessons.start_step(i(m), i(m, 2), bool(b.get("regenerate")))),
+        ("POST", r"/api/lessons/(\d+)/steps/(\d+)/finish", lambda m, q, b: c.lessons.finish_step(i(m), i(m, 2))),
+        ("POST", r"/api/lessons/(\d+)/check", lambda m, q, b: c.lessons.check(i(m), b.get("item_id", ""), b.get("answer", ""),
+                                                                              b.get("session_id"))),
+        ("POST", r"/api/lessons/(\d+)/revision", lambda m, q, b: c.lessons.revision(i(m))),
+        ("POST", r"/api/lessons/(\d+)/restart", lambda m, q, b: c.lessons.restart(i(m))),
         # données
         ("GET", r"/api/data/export", lambda m, q, b: c.export()),
         ("POST", r"/api/data/import", lambda m, q, b: c.import_data(b)),
@@ -180,7 +203,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store" if ctype.startswith("application/json") else "no-cache")
+        if "Cache-Control" not in (extra or {}):
+            self.send_header("Cache-Control", "no-store" if ctype.startswith("application/json") else "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         for k, v in (extra or {}).items():
@@ -265,6 +289,12 @@ class Handler(BaseHTTPRequestHandler):
                 continue
             try:
                 result = fn(match, query, body)
+                if isinstance(result, BinaryResponse):
+                    # Image d'un cours : réservée à la fenêtre de l'application (une page tierce ne peut pas l'afficher).
+                    if self.headers.get("Sec-Fetch-Site", "same-origin") not in ("same-origin", "none"):
+                        return self._send(403, {"error": {"message": "Requête refusée"}})
+                    return self._send(200, result.data, result.ctype,
+                                      {"Cache-Control": "private, no-store", "Content-Disposition": "inline"})
                 return self._send(200, result if result is not None else {"ok": True})
             except GeminiError as e:
                 return self._send(503, {"error": {"type": "ai", **e.to_dict()}})

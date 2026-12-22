@@ -6,7 +6,7 @@ import sqlite3
 import threading
 from datetime import datetime, timezone
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
@@ -43,8 +43,20 @@ CREATE TABLE IF NOT EXISTS placements(id INTEGER PRIMARY KEY, ts TEXT, level TEX
 CREATE TABLE IF NOT EXISTS level_history(id INTEGER PRIMARY KEY, ts TEXT, day TEXT, level TEXT, reason TEXT);
 """
 
+# Schéma v2 : « Mes cours » (tables ajoutées ; les tables v1 et leurs données ne sont jamais modifiées).
+SCHEMA_V2 = """
+CREATE TABLE IF NOT EXISTS lessons(
+    id INTEGER PRIMARY KEY, title TEXT, status TEXT, created TEXT, updated TEXT,
+    analysis TEXT, goal TEXT, plan TEXT, current_step INTEGER DEFAULT 0, result TEXT, log TEXT);
+CREATE TABLE IF NOT EXISTS lesson_pages(
+    id INTEGER PRIMARY KEY, lesson_id INTEGER, ord INTEGER, file TEXT, mime TEXT, bytes INTEGER,
+    width INTEGER, height INTEGER, name TEXT, created TEXT, analyzed INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS idx_lesson_pages ON lesson_pages(lesson_id, ord);
+CREATE INDEX IF NOT EXISTS idx_attempts_item ON attempts(item_id);
+"""
+
 EXPORT_TABLES = ["settings", "items", "attempts", "cards", "reviews", "chat_sessions", "chat_messages",
-                 "activity", "sessions", "placements", "level_history"]
+                 "activity", "sessions", "placements", "level_history", "lessons", "lesson_pages"]
 
 
 def utc_now():
@@ -66,7 +78,10 @@ class Database:
         self.conn.execute("PRAGMA foreign_keys=ON")
         with self.lock:
             self.conn.executescript(SCHEMA)
+            self.conn.executescript(SCHEMA_V2)  # migration v1 -> v2 : uniquement des ajouts
             self.conn.execute("INSERT OR IGNORE INTO meta(key, value) VALUES('schema_version', ?)", (str(SCHEMA_VERSION),))
+            self.conn.execute("UPDATE meta SET value=? WHERE key='schema_version' AND CAST(value AS INTEGER) < ?",
+                              (str(SCHEMA_VERSION), SCHEMA_VERSION))
             self.conn.commit()
 
     # ---------------------------------------------------------------- helpers
