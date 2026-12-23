@@ -23,6 +23,7 @@ from .config import APP_NAME, VERSION, WEB_DIR
 from .core import ApiError, Coach
 from .gemini import GeminiError
 from .lessons import BinaryResponse
+from .updater import Updater, UpdateError
 
 log = logging.getLogger("englishlearning")
 
@@ -31,7 +32,7 @@ CSRF_HEADER = "X-Requested-With"
 CSRF_VALUE = "EnglishCoach"
 
 
-def build_routes(c: Coach):
+def build_routes(c: Coach, updater: Updater):
     """(méthode, motif, fonction(match, query, body) -> dict)"""
     def i(m, k=1):
         return int(m.group(k))
@@ -132,6 +133,8 @@ def build_routes(c: Coach):
                                                                               b.get("session_id"))),
         ("POST", r"/api/lessons/(\d+)/revision", lambda m, q, b: c.lessons.revision(i(m))),
         ("POST", r"/api/lessons/(\d+)/restart", lambda m, q, b: c.lessons.restart(i(m))),
+        # mise à jour
+        ("GET", r"/api/update", lambda m, q, b: updater.check(q.get("refresh") == "1")),
         # données
         ("GET", r"/api/data/export", lambda m, q, b: c.export()),
         ("POST", r"/api/data/import", lambda m, q, b: c.import_data(b)),
@@ -144,10 +147,13 @@ class AppServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = False
 
-    def __init__(self, addr, coach, idle_timeout=None):
+    def __init__(self, addr, coach, idle_timeout=None, updater=None):
         super().__init__(addr, Handler)
         self.coach = coach
-        self.routes = [(m, re.compile("^" + p + "$"), f) for m, p, f in build_routes(coach)]
+        self.updater = updater or Updater()
+        self.restart = False  # vrai après une mise à jour : main() relance l'application
+        self.routes = [(m, re.compile("^" + p + "$"), f) for m, p, f in build_routes(coach, self.updater)]
+        self.routes.append(("POST", re.compile("^/api/update/install$"), lambda m, q, b: self.install_update()))
         self.idle_timeout = idle_timeout
         self.last_seen = time.time()
         self.client_seen = False
@@ -171,6 +177,15 @@ class AppServer(ThreadingHTTPServer):
         # La fenêtre se ferme : arrêt rapide si aucun nouveau signe de vie (rechargement de page).
         if self.idle_timeout:
             self.last_seen = time.time() - self.idle_timeout + 12
+
+    def install_update(self):
+        try:
+            version = self.updater.apply()
+        except UpdateError as e:
+            raise ApiError(409, str(e)) from e
+        self.restart = True
+        threading.Timer(0.5, self.shutdown).start()  # laisse partir la réponse
+        return {"ok": True, "version": version}
 
     def watchdog(self):
         while True:
@@ -331,5 +346,5 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, data, ctype, extra)
 
 
-def make_server(coach, port, idle_timeout=None):
-    return AppServer(("127.0.0.1", port), coach, idle_timeout=idle_timeout)
+def make_server(coach, port, idle_timeout=None, updater=None):
+    return AppServer(("127.0.0.1", port), coach, idle_timeout=idle_timeout, updater=updater)

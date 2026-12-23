@@ -97,7 +97,15 @@ Alternative : définir la variable d'environnement `GEMINI_API_KEY` (prioritaire
 
 ## Mise à jour
 
-`git pull` (ou téléchargez la nouvelle version), puis relancez `Installer.bat` pour remplacer la version installée. Les données, stockées séparément, sont conservées ; la version du schéma de la base est enregistrée pour permettre les migrations futures.
+Au démarrage, l'application compare sa version à celle de ce dépôt. S'il en existe une plus récente, un bouton **Mettre à jour** apparaît dans la barre latérale (aussi : **Paramètres → À propos → Rechercher une mise à jour**). Rien n'est installé sans votre accord. La nouvelle version est vérifiée avant de remplacer l'ancienne, puis l'application redémarre.
+
+Cette vérification contacte uniquement GitHub (`raw.githubusercontent.com`, `codeload.github.com`) et n'envoie aucune donnée personnelle ; elle exige que le dépôt soit public. Sans Internet, elle est ignorée.
+
+Mise à jour manuelle : téléchargez la nouvelle version, puis relancez `Installer.bat`.
+
+**Publier une version** : augmentez `VERSION` dans `app/config.py` avant de pousser sur `main` ; sans cela, les applications installées ne proposent rien.
+
+ Les données, stockées séparément, sont conservées ; la version du schéma de la base est enregistrée pour permettre les migrations futures.
 
 ## Architecture
 
@@ -110,6 +118,7 @@ app/                    serveur local Python (bibliothèque standard uniquement)
   core.py               logique pédagogique (parcours, niveau, plan du jour, statistiques)
   lessons.py            « Mes cours » : pages, analyse, parcours adaptatif, évaluation finale
   lesson_prompts.py     consignes et schémas Gemini propres à « Mes cours »
+  updater.py            mise à jour intégrée depuis GitHub
   gemini.py             client REST Gemini (JSON structuré, erreurs, bascule de modèle)
   prompts.py            consignes et schémas envoyés à Gemini
   evaluate.py, srs.py   correction locale des réponses, répétition espacée
@@ -125,7 +134,7 @@ Pourquoi pas Electron ? Une application Electron pèse 150 Mo ou plus et embarqu
 ## Tests
 
 ```powershell
-python -m unittest discover -s tests -v                          # backend (44 tests)
+python -m unittest discover -s tests -v                          # backend
 powershell -ExecutionPolicy Bypass -File tests\run_e2e.ps1       # interface complète dans Edge (nécessite Node 22+)
 ```
 

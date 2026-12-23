@@ -2,6 +2,7 @@
 import { get, post } from '../api.js';
 import { app, applyTheme, refreshChrome } from '../app.js';
 import { $, busy, confirmDialog, errorBox, html, icon, levelOptions, mount, raw, toast } from '../ui.js';
+import { checkUpdate, installUpdate } from '../update.js';
 import { englishVoices, setSpeechPrefs, speak, sttSupported, ttsSupported, voicesReady, listen } from '../speech.js';
 
 export async function render(el) {
@@ -70,9 +71,21 @@ export async function render(el) {
             : html`<p class="muted" style="font-size:.88rem">Reconnaissance vocale indisponible dans ce navigateur (utilisez Edge ou Chrome).</p>`}</div>
         </div>
         <div class="card"><h2>${icon('info', 18)} À propos</h2>
-          <p class="muted" style="font-size:.9rem">English Coach ${app.state.version} — application locale légère (Python + navigateur, sans dépendance). Pour mettre à jour, remplacez le dossier de l'application : vos données, stockées séparément, sont conservées.</p></div>
+          <p class="muted" style="font-size:.9rem">English Coach ${app.state.version} — application locale légère (Python + navigateur, sans dépendance). Les mises à jour sont proposées au démarrage ; vos données, stockées séparément, sont conservées.</p>
+          <button class="btn" id="chkupd">${icon('refresh', 15)} Rechercher une mise à jour</button></div>
       </div>
     </div>`);
+
+  // ---- mise à jour
+  $('#chkupd', el).onclick = async (e) => {
+    try {
+      const u = await busy(e.currentTarget, () => checkUpdate(true), 'Recherche…');
+      if (u.error) toast(u.error, 'bad', 5000);
+      else if (!u.available) toast('Vous avez la dernière version', 'good');
+      else if (!u.installable) toast(`Version ${u.latest} disponible : utilisez « git pull ».`);
+      else await installUpdate(u);
+    } catch (err) { toast(err.message, 'bad'); }
+  };
 
   // ---- clé API
   $('#savekey', el).onclick = async (e) => {

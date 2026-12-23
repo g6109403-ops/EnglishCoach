@@ -16,7 +16,7 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 
-from .config import APP_NAME, DEFAULT_PORT, data_dir  # noqa: E402
+from .config import APP_NAME, DEFAULT_PORT, ROOT_DIR, data_dir  # noqa: E402
 
 
 def _setup_logging(directory):
@@ -82,6 +82,18 @@ def open_window(url):
     webbrowser.open(url)
 
 
+def _relaunch(args, port):
+    """Après une mise à jour : démarre la nouvelle version sur le même port (la fenêtre ouverte s'y reconnecte)."""
+    cmd = [sys.executable, os.path.join(ROOT_DIR, "EnglishCoach.pyw"), "--no-browser", "--port", str(port)]
+    for opt, value in (("--data-dir", args.data_dir), ("--gemini-url", args.gemini_url), ("--update-url", args.update_url)):
+        if value:
+            cmd += [opt, value]
+    if args.no_idle_exit:
+        cmd.append("--no-idle-exit")
+    subprocess.Popen(cmd, cwd=ROOT_DIR, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="English Coach")
     ap.add_argument("--port", type=int, default=None)
@@ -89,6 +101,7 @@ def main(argv=None):
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--no-idle-exit", action="store_true")
     ap.add_argument("--gemini-url", default=None, help=argparse.SUPPRESS)  # tests uniquement
+    ap.add_argument("--update-url", default=None, help=argparse.SUPPRESS)  # tests uniquement
     args = ap.parse_args(argv)
 
     if args.data_dir:
@@ -111,8 +124,10 @@ def main(argv=None):
 
     from .core import Coach
     from .server import make_server
+    from .updater import Updater
     coach = Coach(ddir, gemini_base_url=args.gemini_url)
-    server = make_server(coach, port, idle_timeout=None if args.no_idle_exit else 120)
+    server = make_server(coach, port, idle_timeout=None if args.no_idle_exit else 120,
+                         updater=Updater(base_url=args.update_url))
     url = f"http://127.0.0.1:{server.port}/"
     log.info("English Coach démarré sur %s (données : %s)", url, ddir)
     if not args.no_idle_exit:
@@ -129,6 +144,8 @@ def main(argv=None):
         server.server_close()
         coach.db.close()
         log.info("Arrêt.")
+    if server.restart:
+        _relaunch(args, server.port)
     return 0
 
 

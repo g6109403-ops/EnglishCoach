@@ -2,6 +2,7 @@
 import { get, post } from './api.js';
 import { $, esc, errorBox, html, icon, mount, raw } from './ui.js';
 import { setSpeechPrefs } from './speech.js';
+import { checkUpdate } from './update.js';
 
 const NAV = [
   { href: '#/dashboard', icon: 'home', label: 'Accueil' },
@@ -156,4 +157,5 @@ document.addEventListener('click', (e) => {
 });
 
 route();
+checkUpdate().catch(() => {}); // sans Internet : aucun message, l'application reste utilisable
 export { esc, raw };

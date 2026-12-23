@@ -5,6 +5,7 @@ param([switch]$Uninstall, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Dest = Join-Path $env:LOCALAPPDATA 'Programs\EnglishCoach'  # distinct des données (EnglishLearning)
+# Même liste que ITEMS dans app/updater.py
 $Items = @('app', 'web', 'tools', 'EnglishCoach.pyw', 'Installer.bat', 'Desinstaller.bat', 'README.md')
 $Name = 'English Coach'
 $Desktop = [Environment]::GetFolderPath('Desktop')
@@ -15,7 +16,7 @@ function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 
 if ($Uninstall) {
     foreach ($l in $Links) { if (Test-Path $l) { Remove-Item $l -Force; Say "Supprimé : $l" } }
-    foreach ($i in $Items) {
+    foreach ($i in $Items + '.update') {
         $p = Join-Path $Dest $i
         if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
     }

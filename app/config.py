@@ -12,7 +12,7 @@ import threading
 
 APP_NAME = "EnglishLearning"
 APP_TITLE = "English Coach"
-VERSION = "1.0.0"
+VERSION = "1.1.0"  # à augmenter à chaque publication : c'est ce qui déclenche la mise à jour intégrée
 DEFAULT_PORT = 47821
 DEFAULT_MODEL = "gemini-flash-latest"
 

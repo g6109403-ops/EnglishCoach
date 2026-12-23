@@ -106,6 +106,8 @@ kbd { font-family: var(--mono); font-size: .78em; padding: 1px 6px; border: 1px 
 .nav a.active { background: var(--accent-soft); color: var(--accent-text); }
 .nav a .badge { margin-left: auto; }
 .nav .sep { height: 1px; background: var(--border); margin: 8px 10px; }
+.update-box:not(:empty) { padding: 10px 0 12px; text-align: center; }
+.update-box small { display: block; margin-top: 6px; color: var(--text-2); }
 .sidebar-foot { border-top: 1px solid var(--border); padding-top: 12px; display: flex; align-items: center; gap: 8px; }
 .streak-pill { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--surface-2); font-weight: 650; font-size: .88rem; }
 .streak-pill.on { color: var(--flame); }
