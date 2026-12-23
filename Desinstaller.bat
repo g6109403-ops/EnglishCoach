@@ -1,6 +1,11 @@
 @echo off
-rem Supprime les raccourcis "English Coach". Vos donnees de progression sont conservees.
+rem Supprime English Coach et ses raccourcis. Vos donnees de progression sont conservees.
 chcp 65001 >nul
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\install.ps1" -Uninstall
-echo.
-pause
+rem Bloc unique, lu en entier avant execution : ce fichier peut etre supprime par la desinstallation.
+(
+  cd /d "%TEMP%"
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\install.ps1" -Uninstall
+  echo.
+  pause
+  exit /b
+)

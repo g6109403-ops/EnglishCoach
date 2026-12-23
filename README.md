@@ -43,10 +43,10 @@ Prérequis : Windows 10 ou 11, **Python 3.10 ou plus récent** ([python.org](htt
 1. Récupérez le projet :
    - `git clone <adresse du dépôt> EnglishCoach`, ou
    - sur GitHub : **Code → Download ZIP**, puis extrayez l'archive (clic droit → *Extraire tout*).
-2. Double-cliquez sur **`Installer.bat`** : il vérifie Python et crée les raccourcis **English Coach** sur le Bureau et dans le menu Démarrer.
-3. Lancez **English Coach**.
+2. Double-cliquez sur **`Installer.bat`** : il vérifie Python, copie l'application dans `%LOCALAPPDATA%\Programs\EnglishCoach` et crée les raccourcis **English Coach** sur le Bureau et dans le menu Démarrer.
+3. Lancez **English Coach**. Le dossier téléchargé peut ensuite être supprimé.
 
-`Desinstaller.bat` retire les raccourcis (vos données sont conservées).
+`Desinstaller.bat` retire l'application et ses raccourcis (vos données sont conservées).
 
 ## Lancer l'application
 
@@ -97,13 +97,13 @@ Alternative : définir la variable d'environnement `GEMINI_API_KEY` (prioritaire
 
 ## Mise à jour
 
-`git pull` (ou remplacez le contenu du dossier par la nouvelle version). Les données, stockées séparément, sont conservées ; la version du schéma de la base est enregistrée pour permettre les migrations futures.
+`git pull` (ou téléchargez la nouvelle version), puis relancez `Installer.bat` pour remplacer la version installée. Les données, stockées séparément, sont conservées ; la version du schéma de la base est enregistrée pour permettre les migrations futures.
 
 ## Architecture
 
 ```
 EnglishCoach.pyw        lanceur sans console
-Installer.bat           création des raccourcis (appelle tools/install.ps1)
+Installer.bat           installation et raccourcis (appelle tools/install.ps1)
 app/                    serveur local Python (bibliothèque standard uniquement)
   main.py               démarrage, instance unique, ouverture de la fenêtre
   server.py             HTTP sur 127.0.0.1 uniquement, protections Host/Origin/CSRF
@@ -117,7 +117,7 @@ app/                    serveur local Python (bibliothèque standard uniquement)
   content/              contenus intégrés (grammaire, vocabulaire, textes, dictées, test de niveau)
 web/                    interface (HTML/CSS/JS sans framework ni compilation)
 tests/                  tests automatiques (faux serveur Gemini : aucun appel réel, aucune vraie clé)
-tools/                  script d'installation des raccourcis
+tools/                  script d'installation
 ```
 
 Pourquoi pas Electron ? Une application Electron pèse 150 Mo ou plus et embarque un navigateur complet. Ici, Edge (déjà installé) affiche l'interface en mode application ; le serveur Python ne consomme presque rien.

@@ -1,8 +1,11 @@
-﻿# Installation d'English Coach : crée les raccourcis Bureau et menu Démarrer.
-# Rien n'est installé ailleurs que dans ces deux raccourcis ; aucune donnée n'est envoyée.
+﻿# Installation d'English Coach : copie l'application dans un dossier permanent, puis crée les
+# raccourcis Bureau et menu Démarrer. Les raccourcis ne doivent jamais viser le dossier d'origine :
+# lancé depuis un ZIP non extrait, c'est un dossier temporaire que Windows supprime ensuite.
 param([switch]$Uninstall, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
+$Dest = Join-Path $env:LOCALAPPDATA 'Programs\EnglishCoach'  # distinct des données (EnglishLearning)
+$Items = @('app', 'web', 'tools', 'EnglishCoach.pyw', 'Installer.bat', 'Desinstaller.bat', 'README.md')
 $Name = 'English Coach'
 $Desktop = [Environment]::GetFolderPath('Desktop')
 $Programs = [Environment]::GetFolderPath('Programs')
@@ -12,7 +15,12 @@ function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 
 if ($Uninstall) {
     foreach ($l in $Links) { if (Test-Path $l) { Remove-Item $l -Force; Say "Supprimé : $l" } }
-    Say "`nRaccourcis supprimés. Vos données de progression sont conservées dans :" 'Green'
+    foreach ($i in $Items) {
+        $p = Join-Path $Dest $i
+        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+    }
+    if ((Test-Path -LiteralPath $Dest) -and -not (Get-ChildItem -LiteralPath $Dest -Force)) { Remove-Item -LiteralPath $Dest -Force }
+    Say "`nApplication et raccourcis supprimés. Vos données de progression sont conservées dans :" 'Green'
     Say "  $env:LOCALAPPDATA\EnglishLearning"
     Say "Supprimez ce dossier manuellement si vous souhaitez tout effacer."
     return
@@ -62,14 +70,31 @@ if (-not $pyw) {
 }
 Say "Python trouvé : $pyw" 'Green'
 
-# 2. Créer les raccourcis
+# 2. Copier l'application dans son dossier permanent (remplace la version précédente)
+if ($Root.TrimEnd('\') -ne $Dest) {
+    $missing = @($Items | Where-Object { -not (Test-Path -LiteralPath (Join-Path $Root $_)) })
+    if ($missing) {
+        Say "Fichiers manquants : $($missing -join ', ')" 'Red'
+        Say "Extrayez tout le ZIP (clic droit > Extraire tout), puis relancez « Installer.bat »." 'Yellow'
+        exit 1
+    }
+    New-Item -ItemType Directory -Force $Dest | Out-Null
+    foreach ($i in $Items) {
+        $p = Join-Path $Dest $i
+        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+        Copy-Item -LiteralPath (Join-Path $Root $i) -Destination $p -Recurse -Force
+    }
+    Say "Application copiée dans : $Dest" 'Green'
+}
+
+# 3. Créer les raccourcis
 $shell = New-Object -ComObject WScript.Shell
 foreach ($l in $Links) {
     $s = $shell.CreateShortcut($l)
     $s.TargetPath = $pyw
-    $s.Arguments = '"' + (Join-Path $Root 'EnglishCoach.pyw') + '"'
-    $s.WorkingDirectory = $Root
-    $s.IconLocation = (Join-Path $Root 'web\EnglishCoach.ico') + ',0'
+    $s.Arguments = '"' + (Join-Path $Dest 'EnglishCoach.pyw') + '"'
+    $s.WorkingDirectory = $Dest
+    $s.IconLocation = (Join-Path $Dest 'web\EnglishCoach.ico') + ',0'
     $s.Description = "English Coach - votre professeur d'anglais"
     $s.Save()
     Say "Raccourci créé : $l" 'Green'
@@ -80,5 +105,5 @@ Say "Lancez « English Coach » depuis le Bureau ou le menu Démarrer."
 Say "La clé API Gemini se configure dans l'application : Paramètres > Intelligence artificielle."
 if (-not $Quiet) {
     $ans = Read-Host "`nOuvrir English Coach maintenant ? (O/N)"
-    if ($ans -match '^[oOyY]') { Start-Process $pyw -ArgumentList ('"' + (Join-Path $Root 'EnglishCoach.pyw') + '"') -WorkingDirectory $Root }
+    if ($ans -match '^[oOyY]') { Start-Process $pyw -ArgumentList ('"' + (Join-Path $Dest 'EnglishCoach.pyw') + '"') -WorkingDirectory $Dest }
 }
